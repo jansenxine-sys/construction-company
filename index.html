@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Build | Premium Construction Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .orange-gradient { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+        .project-card:hover .project-overlay { opacity: 1; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800" x-data="{ mobileMenu: false }">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-black tracking-tighter text-white">TITAN<span class="text-orange-500">BUILD</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center text-sm font-semibold uppercase tracking-wider">
+                    <a href="#home" class="text-white hover:text-orange-500 transition">Home</a>
+                    <a href="#about" class="text-white hover:text-orange-500 transition">About</a>
+                    <a href="#services" class="text-white hover:text-orange-500 transition">Services</a>
+                    <a href="#projects" class="text-white hover:text-orange-500 transition">Projects</a>
+                    <a href="#contact" class="bg-orange-500 text-white px-6 py-2 rounded-sm hover:bg-orange-600 transition">Get a Quote</a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="md:hidden">
+                    <button @click="mobileMenu = !mobileMenu" class="text-white p-2">
+                        <i class="fa-solid" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" x-transition class="md:hidden bg-gray-900 border-b border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" @click="mobileMenu = false" class="block px-3 py-4 text-white border-b border-gray-800">Home</a>
+                <a href="#about" @click="mobileMenu = false" class="block px-3 py-4 text-white border-b border-gray-800">About</a>
+                <a href="#services" @click="mobileMenu = false" class="block px-3 py-4 text-white border-b border-gray-800">Services</a>
+                <a href="#projects" @click="mobileMenu = false" class="block px-3 py-4 text-white border-b border-gray-800">Projects</a>
+                <a href="#contact" @click="mobileMenu = false" class="block px-3 py-4 text-orange-500 font-bold">Request Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Construction site">
+            <div class="absolute inset-0 bg-gray-900/70"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                    Building the <span class="text-orange-500">Future</span> on a Foundation of Excellence.
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 leading-relaxed">
+                    Over 25 years of experience in commercial and industrial construction, delivering projects that stand the test of time.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#projects" class="orange-gradient text-white px-8 py-4 text-center font-bold uppercase tracking-widest hover:scale-105 transition duration-300">View Our Projects</a>
+                    <a href="#contact" class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 text-center font-bold uppercase tracking-widest hover:bg-white hover:text-gray-900 transition duration-300">Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS COUNTER -->
+    <section class="bg-gray-900 py-12 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-4xl font-bold text-orange-500 mb-1">500+</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-widest">Projects Done</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-orange-500 mb-1">25+</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-widest">Years Experience</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-orange-500 mb-1">120</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-widest">Expert Staff</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-orange-500 mb-1">15</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-widest">Awards Won</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-orange-500 font-bold uppercase tracking-widest mb-2">Expertise</h2>
+                <h3 class="text-4xl font-black text-gray-900">What We Provide</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 border border-gray-100 hover:border-orange-500 transition-all duration-300 group bg-gray-50">
+                    <div class="w-16 h-16 bg-gray-900 flex items-center justify-center mb-6 group-hover:bg-orange-500 transition">
+                        <i class="fa-solid fa-city text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Commercial Building</h4>
+                    <p class="text-gray-600 leading-relaxed">State-of-the-art office complexes and retail centers designed for the modern economy.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="p-8 border border-gray-100 hover:border-orange-500 transition-all duration-300 group bg-gray-50">
+                    <div class="w-16 h-16 bg-gray-900 flex items-center justify-center mb-6 group-hover:bg-orange-500 transition">
+                        <i class="fa-solid fa-industry text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Industrial Facilities</h4>
+                    <p class="text-gray-600 leading-relaxed">High-performance warehouses and manufacturing plants with cutting-edge infrastructure.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-8 border border-gray-100 hover:border-orange-500 transition-all duration-300 group bg-gray-50">
+                    <div class="w-16 h-16 bg-gray-900 flex items-center justify-center mb-6 group-hover:bg-orange-500 transition">
+                        <i class="fa-solid fa-helmet-safety text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Project Management</h4>
+                    <p class="text-gray-600 leading-relaxed">End-to-end management ensuring your project finishes on time and within budget.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-gray-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80" class="relative z-10 w-full rounded-sm" alt="Our Team">
+                    <div class="absolute -bottom-6 -right-6 w-64 h-64 border-8 border-orange-500 z-0 hidden md:block"></div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-orange-500 font-bold uppercase tracking-widest mb-2">About Our Company</h2>
+                    <h3 class="text-4xl font-black mb-6">Precision Engineering, <br>Reliable Results.</h3>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Titan Build has been at the forefront of construction innovation since 1998. We specialize in complex infrastructure and large-scale architectural projects. Our commitment to safety and quality has made us a leader in the industry.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-orange-500"></i>
+                            <span class="font-semibold text-sm uppercase">Licensed & Insured</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-orange-500"></i>
+                            <span class="font-semibold text-sm uppercase">Eco-Friendly Materials</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-orange-500"></i>
+                            <span class="font-semibold text-sm uppercase">24/7 Site Monitoring</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-orange-500"></i>
+                            <span class="font-semibold text-sm uppercase">Modern Technology</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT PORTFOLIO -->
+    <section id="projects" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-orange-500 font-bold uppercase tracking-widest mb-2">Portfolio</h2>
+                    <h3 class="text-4xl font-black text-gray-900">Featured Projects</h3>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-orange-500 font-bold uppercase tracking-widest border-b-2 border-orange-500">View All Projects</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-0">
+                <!-- Project 1 -->
+                <div class="project-card relative group overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="project-overlay absolute inset-0 bg-gray-900/90 opacity-0 flex flex-col justify-center items-center text-center p-6 transition duration-300">
+                        <h4 class="text-white text-xl font-bold">The Glass Tower</h4>
+                        <p class="text-orange-500 uppercase text-xs tracking-widest mt-2">Commercial</p>
+                        <button class="mt-6 border border-white text-white px-6 py-2 text-xs font-bold hover:bg-orange-500 hover:border-orange-500 transition">View Details</button>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card relative group overflow-hidden h-80">
+                    <img src="https://i.pinimg.com/736x/e9/51/67/e951676a63cb05cb7083b9e25aae1985.jpg">
+                    <div class="project-overlay absolute inset-0 bg-gray-900/90 opacity-0 flex flex-col justify-center items-center text-center p-6 transition duration-300">
+                        <h4 class="text-white text-xl font-bold">Industrial Hub</h4>
+                        <p class="text-orange-500 uppercase text-xs tracking-widest mt-2">Industrial</p>
+                        <button class="mt-6 border border-white text-white px-6 py-2 text-xs font-bold hover:bg-orange-500 hover:border-orange-500 transition">View Details</button>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card relative group overflow-hidden h-80">
+                    <img src="https://i.pinimg.com/1200x/a4/59/4d/a4594daa57b200e26ebf32d791183816.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="project-overlay absolute inset-0 bg-gray-900/90 opacity-0 flex flex-col justify-center items-center text-center p-6 transition duration-300">
+                        <h4 class="text-white text-xl font-bold">Skyline Apartments</h4>
+                        <p class="text-orange-500 uppercase text-xs tracking-widest mt-2">Residential</p>
+                        <button class="mt-6 border border-white text-white px-6 py-2 text-xs font-bold hover:bg-orange-500 hover:border-orange-500 transition">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fa-solid fa-quote-left text-5xl text-orange-500/20 mb-8"></i>
+            <p class="text-2xl md:text-3xl italic text-gray-700 leading-relaxed mb-8">
+                "Titan Build delivered our corporate headquarters ahead of schedule and under budget. Their attention to detail in the structural phase was truly impressive."
+            </p>
+            <div class="flex items-center justify-center gap-4">
+                <img src="https://i.pravatar.cc/150?u=1" class="w-14 h-14 rounded-full" alt="Client">
+                <div class="text-left">
+                    <p class="font-bold text-gray-900">Robert McAllister</p>
+                    <p class="text-gray-500 text-sm">CEO, TechFlow Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="bg-gray-900 py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div>
+                    <h2 class="text-orange-500 font-bold uppercase tracking-widest mb-2">Contact Us</h2>
+                    <h3 class="text-4xl font-black text-white mb-8">Ready to start <br>your project?</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 text-white">
+                            <div class="w-12 h-12 bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Headquarters</p>
+                                <p class="text-gray-400">123 Steel Street, Industrial District, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 text-white">
+                            <div class="w-12 h-12 bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Call Us</p>
+                                <p class="text-gray-400">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 text-white">
+                            <div class="w-12 h-12 bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Email Us</p>
+                                <p class="text-gray-400">info@titanbuild.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-white p-8 md:p-12 shadow-2xl">
+                    <form class="space-y-4 text-gray-900">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest mb-2">Your Name</label>
+                                <input type="text" class="w-full bg-gray-100 border-none px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest mb-2">Email Address</label>
+                                <input type="email" class="w-full bg-gray-100 border-none px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest mb-2">Service Needed</label>
+                            <select class="w-full bg-gray-100 border-none px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none">
+                                <option>Commercial Building</option>
+                                <option>Industrial Facility</option>
+                                <option>Renovation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest mb-2">Project Message</label>
+                            <textarea rows="4" class="w-full bg-gray-100 border-none px-4 py-3 focus:ring-2 focus:ring-orange-500 outline-none"></textarea>
+                        </div>
+                        <button class="w-full orange-gradient text-white font-bold py-4 uppercase tracking-widest hover:brightness-110 transition">Send Quote Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <span class="text-2xl font-black tracking-tighter text-white">TITAN<span class="text-orange-500">BUILD</span></span>
+            <div class="flex justify-center space-x-6 my-8">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-linkedin-in text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm">© 2023 Titan Build Construction Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
